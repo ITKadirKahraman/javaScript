@@ -180,8 +180,8 @@ console.log(startsWith); // Output: true
 // includes()
 
 let text28 = "Kadir Kahraman, a Developer a good Developer";
-let includes = text28.includes("Kahraman");
-console.log(startsWith); // Output: true
+let includ = text28.includes("Kahraman");
+console.log(includ); // Output: true
 
 // matchAll()
 
@@ -206,3 +206,5 @@ console.log(search); // Output: 30
 let text32 = 32155;
 let toString = text32.toString();
 console.log(toString); // Output: "32155"
+let include = text28.includes("Kahraman");
+console.log(include); // Output: true
