@@ -159,3 +159,43 @@ function formatToCurrency(amount) {
     return `Betrag: ${amount.toFixed(2).replace(".", ",")} €`;
 }
 console.log(formatToCurrency(123.456)); // Output: Betrag: 123,46 €
+
+function stringWeaver(str1, str2) {
+    const vowles = ["a", "e", "i", "o", "u", "A", "E", "I", "O", "U"];
+    const numbers = ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9"];
+    let result = "";
+    let clearStrOne = "";
+    for (let index = 0; index < str1.length; index++) {
+        if(!numbers.includes(str1[index])){
+            clearStrOne += str1[index];
+        }
+    }
+    let clearStrTwo = "";
+    for (let index = 0; index < str2.length; index++) {
+        if(!numbers.includes(str2[index])) {
+            clearStrTwo += str2[index];
+        }
+    }
+    result = clearStrOne + clearStrTwo;
+    let endresult = "";
+    for(let index = 0; index < result.length; index++) {
+        let char = result[index];
+        if(vowles.includes(char)) {
+            char = char.toUpperCase();
+        }
+        endresult += char;
+    }
+
+    return endresult;
+}
+console.log(stringWeaver("hello", "kahraman")); // Output: hEllOkAhrAmAn
+
+function getColumn(matrix, numberOfRows, colIndex) {
+    let result = [];
+    for (let index = 0; index < numberOfRows; index++) {
+        result.push(matrix[index][colIndex])
+    }
+    return result;
+}
+console.log(getColumn([[0,1,2], [3,4,5], [6,7,8]], 3, 2)) // Output: [2,5,8]
+console.log(getColumn([[9,8,9], [2,5,7], [5,7,5]], 3, 1)); // Output: [8,5,7]
