@@ -199,3 +199,67 @@ function getColumn(matrix, numberOfRows, colIndex) {
 }
 console.log(getColumn([[0,1,2], [3,4,5], [6,7,8]], 3, 2)) // Output: [2,5,8]
 console.log(getColumn([[9,8,9], [2,5,7], [5,7,5]], 3, 1)); // Output: [8,5,7]
+
+// Section 4: Arrays und Schleifen
+function containsElement(array, element) {
+    for(let i = 0; i < array.length; i++) {
+        if(array.includes(element)) {
+            return true;
+        } else {
+            return false;
+        }
+    }
+}
+console.log(containsElement(['Anna', 'Ben', 'Clara'], 'Ben')); // true
+console.log(containsElement(['Anna', 'Ben', 'Clara'], 'Daniel')); // false
+
+function findElementIndex(array, element) {
+    return array.indexOf(element);
+}
+console.log(findElementIndex([10, 20, 30, 40], 30)); // 2
+console.log(findElementIndex([10, 20, 30, 40], 50)); // -1
+
+function removeFirstElement(array) {
+    let arr = array.shift();
+    return array;
+}
+console.log(removeFirstElement([10, 20, 30, 40])); // [20, 30, 40]
+console.log(removeFirstElement(['a', 'b', 'c', 'd'])); // ['b', 'c', 'd']
+
+function addElementToStart(array, element) {
+    array.unshift(element);
+    return array;
+}
+console.log(addElementToStart([2, 3, 4], 1)); // [1, 2, 3, 4]
+console.log(addElementToStart(['b', 'c', 'd'], 'a')); // ['a', 'b', 'c', 'd']
+
+function getSubArray(array, start, end) {
+    return array.slice(start, end);
+}
+console.log(getSubArray([1, 2, 3, 4, 5], 1, 4)); // [2, 3, 4]
+console.log(getSubArray(['a', 'b', 'c', 'd', 'e'], 0, 3)); // ['a', 'b', 'c']
+
+function joinArr(array, separator) {
+    return `Mit dem Seperaor wird es so geschrieben: ${array.join(separator)}`;
+}
+console.log(joinArr(['apple', 'banana', 'cherry'], ', ')); // "apple, banana, cherry"
+console.log(joinArr([1, 2, 3, 4], ' - ')); // "1 - 2 - 3 - 4"
+
+function sumArray(array) {
+    let sum = 0;
+    for(let i = 0; i < array.length; i++) {
+        sum += array[i];
+    }
+    return `Die Endsumme ist: ${sum}`;
+}
+console.log(sumArray([3, 7, 1, 4])); // Erwartete Ausgabe: 15 (3 + 7 + 1 + 4)
+console.log(sumArray([1, 2, 3, 4, 5])); // Erwartete Ausgabe: 15 (1 + 2 + 3 + 4 + 5)
+
+function printNumbers(number) {
+    let arr = [];
+    for(let i = 1; i <= number; i++) {
+        console.log(i);
+    }
+}
+printNumbers(5); // Erwartete Ausgabe: 1, 2, 3, 4, 5
+printNumbers(3); // Erwartete Ausgabe: 1, 2, 3
